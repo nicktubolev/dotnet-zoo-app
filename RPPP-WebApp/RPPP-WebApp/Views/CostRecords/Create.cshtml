@@ -1,0 +1,79 @@
+@model RPPP_WebApp.Models.CostRecord
+
+@{
+    ViewData["Title"] = "Create Cost Record";
+}
+
+<h1>Create Cost Record</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="RelatedType" class="control-label"></label>
+                <select asp-for="RelatedType" class="form-select" id="relatedType">
+                    <option value="">-- Select Type --</option>
+                    <option value="Animal">Animal</option>
+                    <option value="Enclosure">Enclosure</option>
+                    <option value="Task">Task</option>
+                </select>
+                <span asp-validation-for="RelatedType" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3" id="animalGroup" style="display:none;">
+                <label asp-for="RelatedAnimalId" class="control-label"></label>
+                <select asp-for="RelatedAnimalId" class="form-select" asp-items="ViewBag.Animals">
+                    <option value="">-- Select Animal --</option>
+                </select>
+                <span asp-validation-for="RelatedAnimalId" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3" id="enclosureGroup" style="display:none;">
+                <label asp-for="RelatedEnclosureId" class="control-label"></label>
+                <select asp-for="RelatedEnclosureId" class="form-select" asp-items="ViewBag.Enclosures">
+                    <option value="">-- Select Enclosure --</option>
+                </select>
+                <span asp-validation-for="RelatedEnclosureId" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3" id="taskGroup" style="display:none;">
+                <label asp-for="RelatedTaskId" class="control-label"></label>
+                <select asp-for="RelatedTaskId" class="form-select" asp-items="ViewBag.Tasks">
+                    <option value="">-- Select Task --</option>
+                </select>
+                <span asp-validation-for="RelatedTaskId" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="control-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Amount" class="control-label"></label>
+                <input asp-for="Amount" class="form-control" type="number" step="0.01" />
+                <span asp-validation-for="Amount" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="RecordedAt" class="control-label"></label>
+                <input asp-for="RecordedAt" class="form-control" type="datetime-local" />
+                <span asp-validation-for="RecordedAt" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        document.getElementById('relatedType').addEventListener('change', function() {
+            var selectedType = this.value;
+            document.getElementById('animalGroup').style.display = selectedType === 'Animal' ? 'block' : 'none';
+            document.getElementById('enclosureGroup').style.display = selectedType === 'Enclosure' ? 'block' : 'none';
+            document.getElementById('taskGroup').style.display = selectedType === 'Task' ? 'block' : 'none';
+        });
+    </script>
+}
+

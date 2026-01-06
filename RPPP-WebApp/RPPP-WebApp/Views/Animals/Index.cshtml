@@ -1,0 +1,63 @@
+@model IEnumerable<RPPP_WebApp.Models.Animal>
+
+@{
+    ViewData["Title"] = "Animals";
+}
+
+<h1>Animals</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=Nickname&sortDirection=@(ViewBag.Sort == "Nickname" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Nickname @(ViewBag.Sort == "Nickname" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=SerialNumber&sortDirection=@(ViewBag.Sort == "SerialNumber" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Serial Number @(ViewBag.Sort == "SerialNumber" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=Enclosure&sortDirection=@(ViewBag.Sort == "Enclosure" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Enclosure @(ViewBag.Sort == "Enclosure" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=Status&sortDirection=@(ViewBag.Sort == "Status" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Status @(ViewBag.Sort == "Status" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=IsGroup&sortDirection=@(ViewBag.Sort == "IsGroup" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Is Group @(ViewBag.Sort == "IsGroup" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Nickname)</td>
+                <td>@Html.DisplayFor(modelItem => item.SerialNumber)</td>
+                <td>@Html.DisplayFor(modelItem => item.Enclosure.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.AnimalStatus.Name)</td>
+                <td>@(item.IsGroup ? "Yes" : "No")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.AnimalId" asp-route-page="@ViewBag.CurrentPage" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.AnimalId" asp-route-page="@ViewBag.CurrentPage" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<partial name="_Paging" />
+

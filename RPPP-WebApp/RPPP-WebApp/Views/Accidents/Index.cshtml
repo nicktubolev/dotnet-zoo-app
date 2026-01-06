@@ -1,0 +1,53 @@
+@model IEnumerable<RPPP_WebApp.Models.Accident>
+
+@{
+    ViewData["Title"] = "Accidents";
+}
+
+<h1>Accidents</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=DateOccurred&sortDirection=@(ViewBag.Sort == "DateOccurred" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Date Occurred @(ViewBag.Sort == "DateOccurred" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=Severity&sortDirection=@(ViewBag.Sort == "Severity" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Severity @(ViewBag.Sort == "Severity" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=Enclosure&sortDirection=@(ViewBag.Sort == "Enclosure" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Enclosure @(ViewBag.Sort == "Enclosure" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.DateOccurred)</td>
+                <td>@Html.DisplayFor(modelItem => item.AccidentSeverity.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.Enclosure.Name)</td>
+                <td>@(item.Description != null && item.Description.Length > 50 ? item.Description.Substring(0, 50) + "..." : item.Description)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.AccidentId" asp-route-page="@ViewBag.CurrentPage" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.AccidentId" asp-route-page="@ViewBag.CurrentPage" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<partial name="_Paging" />
+

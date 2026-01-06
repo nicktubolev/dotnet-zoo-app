@@ -1,0 +1,57 @@
+@model IEnumerable<RPPP_WebApp.Models.Task>
+
+@{
+    ViewData["Title"] = "Tasks";
+}
+
+<h1>Tasks</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=Title&sortDirection=@(ViewBag.Sort == "Title" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Title @(ViewBag.Sort == "Title" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=Status&sortDirection=@(ViewBag.Sort == "Status" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Status @(ViewBag.Sort == "Status" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=AssignedTo&sortDirection=@(ViewBag.Sort == "AssignedTo" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Assigned To @(ViewBag.Sort == "AssignedTo" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=ScheduledAt&sortDirection=@(ViewBag.Sort == "ScheduledAt" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Scheduled @(ViewBag.Sort == "ScheduledAt" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Title)</td>
+                <td>@Html.DisplayFor(modelItem => item.TaskStatus.Name)</td>
+                <td>@(item.AssignedEmployee != null ? $"{item.AssignedEmployee.FirstName} {item.AssignedEmployee.LastName}" : "Unassigned")</td>
+                <td>@Html.DisplayFor(modelItem => item.ScheduledAt)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.TaskId" asp-route-page="@ViewBag.CurrentPage" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.TaskId" asp-route-page="@ViewBag.CurrentPage" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<partial name="_Paging" />
+

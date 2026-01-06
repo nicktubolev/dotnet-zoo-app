@@ -1,0 +1,57 @@
+@model IEnumerable<RPPP_WebApp.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<h1>Employees</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=FirstName&sortDirection=@(ViewBag.Sort == "FirstName" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    First Name @(ViewBag.Sort == "FirstName" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=LastName&sortDirection=@(ViewBag.Sort == "LastName" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Last Name @(ViewBag.Sort == "LastName" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=Email&sortDirection=@(ViewBag.Sort == "Email" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Email @(ViewBag.Sort == "Email" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=Role&sortDirection=@(ViewBag.Sort == "Role" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Role @(ViewBag.Sort == "Role" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.FirstName)</td>
+                <td>@Html.DisplayFor(modelItem => item.LastName)</td>
+                <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                <td>@Html.DisplayFor(modelItem => item.Role.Name)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.UserId" asp-route-page="@ViewBag.CurrentPage" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.UserId" asp-route-page="@ViewBag.CurrentPage" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<partial name="_Paging" />
+

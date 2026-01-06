@@ -1,7 +1,50 @@
-OK, this web site works.
-<hr />
-Yes, it is a small step, still it is very important.
-<br/>
-Now you can start working on your homework.
-<br/>
-Switch to dev branch, and when you want to deploy the web application merge it to the master branch.
+@model IEnumerable<RPPP_WebApp.Models.Location>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<h1>Zoo Management System</h1>
+<p>Welcome to the Zoo Management System. Use the navigation menu to manage locations, enclosures, animals, employees, tasks, accidents, guided tours, and cost records.</p>
+
+<h2>Locations with Enclosures</h2>
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Location Name</th>
+                <th>Location Type</th>
+                <th>Enclosures</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var location in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => location.Name)</td>
+                    <td>@Html.DisplayFor(modelItem => location.LocationType.Name)</td>
+                    <td>
+                        @if (location.Enclosures != null && location.Enclosures.Any())
+                        {
+                            <ul>
+                                @foreach (var enclosure in location.Enclosures)
+                                {
+                                    <li>@Html.DisplayFor(modelItem => enclosure.Name)</li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No enclosures</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No locations found. <a asp-action="Create" asp-controller="Locations">Create a location</a> to get started.</p>
+}

@@ -1,0 +1,72 @@
+@model IEnumerable<RPPP_WebApp.Models.CostRecord>
+
+@{
+    ViewData["Title"] = "Cost Records";
+}
+
+<h1>Cost Records</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=RelatedType&sortDirection=@(ViewBag.Sort == "RelatedType" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Related Type @(ViewBag.Sort == "RelatedType" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>Related Entity</th>
+            <th>Description</th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=Amount&sortDirection=@(ViewBag.Sort == "Amount" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Amount @(ViewBag.Sort == "Amount" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=RecordedAt&sortDirection=@(ViewBag.Sort == "RecordedAt" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Recorded At @(ViewBag.Sort == "RecordedAt" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.RelatedType)</td>
+                <td>
+                    @if (item.RelatedType == "Animal" && item.RelatedAnimal != null)
+                    {
+                        @Html.DisplayFor(modelItem => item.RelatedAnimal.Nickname)
+                    }
+                    else if (item.RelatedType == "Enclosure" && item.RelatedEnclosure != null)
+                    {
+                        @Html.DisplayFor(modelItem => item.RelatedEnclosure.Name)
+                    }
+                    else if (item.RelatedType == "Task" && item.RelatedTask != null)
+                    {
+                        @Html.DisplayFor(modelItem => item.RelatedTask.Title)
+                    }
+                    else
+                    {
+                        <text>N/A</text>
+                    }
+                </td>
+                <td>@(item.Description != null && item.Description.Length > 30 ? item.Description.Substring(0, 30) + "..." : item.Description)</td>
+                <td>@Html.DisplayFor(modelItem => item.Amount)</td>
+                <td>@Html.DisplayFor(modelItem => item.RecordedAt)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.CostId" asp-route-page="@ViewBag.CurrentPage" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.CostId" asp-route-page="@ViewBag.CurrentPage" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<partial name="_Paging" />
+

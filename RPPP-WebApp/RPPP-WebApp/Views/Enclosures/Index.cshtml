@@ -1,0 +1,58 @@
+@model IEnumerable<RPPP_WebApp.Models.Enclosure>
+
+@{
+    ViewData["Title"] = "Enclosures";
+}
+
+<h1>Enclosures</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=Name&sortDirection=@(ViewBag.Sort == "Name" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Name @(ViewBag.Sort == "Name" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=Location&sortDirection=@(ViewBag.Sort == "Location" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Location @(ViewBag.Sort == "Location" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=Type&sortDirection=@(ViewBag.Sort == "Type" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Type @(ViewBag.Sort == "Type" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>
+                <a href="?page=@ViewBag.CurrentPage&pageSize=@ViewBag.PageSize&sort=AreaSqM&sortDirection=@(ViewBag.Sort == "AreaSqM" && ViewBag.SortDirection == "asc" ? "desc" : "asc")">
+                    Area (m²) @(ViewBag.Sort == "AreaSqM" ? (ViewBag.SortDirection == "asc" ? "↑" : "↓") : "")
+                </a>
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.Location.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.Type)</td>
+                <td>@Html.DisplayFor(modelItem => item.AreaSqM)</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.EnclosureId" class="btn btn-sm btn-outline-info">Details</a>
+                    <a asp-action="Edit" asp-route-id="@item.EnclosureId" asp-route-page="@ViewBag.CurrentPage" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.EnclosureId" asp-route-page="@ViewBag.CurrentPage" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<partial name="_Paging" />
+

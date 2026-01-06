@@ -1,0 +1,84 @@
+@model RPPP_WebApp.Models.Animal
+
+@{
+    ViewData["Title"] = "Create Animal";
+}
+
+<h1>Create Animal</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="Nickname" class="control-label"></label>
+                <input asp-for="Nickname" class="form-control" />
+                <span asp-validation-for="Nickname" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SerialNumber" class="control-label"></label>
+                <input asp-for="SerialNumber" class="form-control" />
+                <span asp-validation-for="SerialNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="IsGroup" class="control-label"></label>
+                <input asp-for="IsGroup" type="checkbox" class="form-check-input" />
+                <span asp-validation-for="IsGroup" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="GroupCount" class="control-label"></label>
+                <input asp-for="GroupCount" class="form-control" type="number" />
+                <span asp-validation-for="GroupCount" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="StatusId" class="control-label"></label>
+                <select asp-for="StatusId" class="form-select" asp-items="ViewBag.AnimalStatuses">
+                    <option value="">-- Select Status --</option>
+                </select>
+                <span asp-validation-for="StatusId" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="EnclosureId" class="control-label"></label>
+                <select asp-for="EnclosureId" class="form-select" asp-items="ViewBag.Enclosures">
+                    <option value="">-- Select Enclosure --</option>
+                </select>
+                <span asp-validation-for="EnclosureId" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="AcquisitionDate" class="control-label"></label>
+                <input asp-for="AcquisitionDate" class="form-control" type="date" />
+                <span asp-validation-for="AcquisitionDate" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="AcquisitionMethod" class="control-label"></label>
+                <input asp-for="AcquisitionMethod" class="form-control" />
+                <span asp-validation-for="AcquisitionMethod" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Origin" class="control-label"></label>
+                <input asp-for="Origin" class="form-control" />
+                <span asp-validation-for="Origin" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="MaintenanceCost" class="control-label"></label>
+                <input asp-for="MaintenanceCost" class="form-control" type="number" step="0.01" />
+                <span asp-validation-for="MaintenanceCost" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Notes" class="control-label"></label>
+                <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

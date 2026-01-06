@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.EntityFrameworkCore;
+using RPPP_WebApp.Models;
 
 namespace RPPP_WebApp;
 
@@ -7,6 +9,10 @@ public static class StartupExtensions
   public static WebApplication ConfigureServices(this WebApplicationBuilder builder)
   {
     builder.Services.AddControllersWithViews();
+    
+    builder.Services.AddDbContext<ZooDbContext>(options =>
+      options.UseSqlServer(builder.Configuration.GetConnectionString("RPPP09")));
+    
     return builder.Build();
   }
 

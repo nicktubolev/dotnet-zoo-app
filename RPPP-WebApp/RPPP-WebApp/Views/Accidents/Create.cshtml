@@ -1,0 +1,61 @@
+@model RPPP_WebApp.Models.Accident
+
+@{
+    ViewData["Title"] = "Create Accident";
+}
+
+<h1>Create Accident</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="DateOccurred" class="control-label"></label>
+                <input asp-for="DateOccurred" class="form-control" type="datetime-local" />
+                <span asp-validation-for="DateOccurred" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="control-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SeverityId" class="control-label"></label>
+                <select asp-for="SeverityId" class="form-select" asp-items="ViewBag.AccidentSeverities">
+                    <option value="">-- Select Severity --</option>
+                </select>
+                <span asp-validation-for="SeverityId" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="EnclosureId" class="control-label"></label>
+                <select asp-for="EnclosureId" class="form-select" asp-items="ViewBag.Enclosures">
+                    <option value="">-- Select Enclosure --</option>
+                </select>
+                <span asp-validation-for="EnclosureId" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="ReportedBy" class="control-label"></label>
+                <select asp-for="ReportedBy" class="form-select" asp-items="ViewBag.Employees">
+                    <option value="">-- Select Employee --</option>
+                </select>
+                <span asp-validation-for="ReportedBy" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Notes" class="control-label"></label>
+                <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

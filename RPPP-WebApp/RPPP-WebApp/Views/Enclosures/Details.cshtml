@@ -1,0 +1,81 @@
+@model RPPP_WebApp.Models.Enclosure
+
+@{
+    ViewData["Title"] = "Enclosure Details";
+}
+
+<h1>Enclosure Details</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Location)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Location.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Type)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Type)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.AreaSqM)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.AreaSqM)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Notes)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Notes)
+        </dd>
+    </dl>
+</div>
+
+<h3>Animals in this Enclosure</h3>
+@if (Model.Animals != null && Model.Animals.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nickname</th>
+                <th>Serial Number</th>
+                <th>Status</th>
+                <th>Is Group</th>
+                <th>Group Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var animal in Model.Animals)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => animal.Nickname)</td>
+                    <td>@Html.DisplayFor(modelItem => animal.SerialNumber)</td>
+                    <td>@Html.DisplayFor(modelItem => animal.AnimalStatus.Name)</td>
+                    <td>@(animal.IsGroup ? "Yes" : "No")</td>
+                    <td>@Html.DisplayFor(modelItem => animal.GroupCount)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No animals in this enclosure.</p>
+}
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.EnclosureId" class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
+
